@@ -1,6 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 
-const PREFIX = 'tempo.'
+const PREFIX = 'lifesync.'
+
+// one-time migration: carry data over from the app's old name (Tempo)
+try {
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i)
+    if (k && k.startsWith('tempo.')) {
+      const nk = PREFIX + k.slice('tempo.'.length)
+      if (localStorage.getItem(nk) == null) localStorage.setItem(nk, localStorage.getItem(k))
+    }
+  }
+} catch { /* storage unavailable */ }
 
 export function loadKey(key, fallback) {
   try {
@@ -217,7 +228,7 @@ export function usePomodoro() {
   useEffect(() => {
     const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0')
     const ss = String(secondsLeft % 60).padStart(2, '0')
-    document.title = running ? `${mm}:${ss} · ${mode === 'focus' ? 'Focus' : 'Break'} — Tempo` : 'Tempo'
+    document.title = running ? `${mm}:${ss} · ${mode === 'focus' ? 'Focus' : 'Break'} — LifeSync` : 'LifeSync'
   }, [secondsLeft, running, mode])
 
   const start = () => {

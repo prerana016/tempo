@@ -1,8 +1,8 @@
-# ⏱ Tempo — personal productivity hub
+# 🔄 LifeSync — your whole day, in sync
 
-**Live demo → [prerana16.github.io/tempo](https://prerana16.github.io/tempo/)**
+**Live demo → [prerana16.github.io/lifesync](https://prerana16.github.io/lifesync/)**
 
-A local-first productivity app that bundles everything a focused day needs: planning, deep work, healthy habits, and proper breaks. Built with React + Vite, zero backend — your data never leaves your browser.
+A local-first personal productivity hub that keeps every part of a focused day in one place: planning, deep work, healthy habits, and proper breaks. Built with React + Vite, zero backend — your data never leaves your browser.
 
 ## ✨ Features
 
@@ -30,15 +30,15 @@ A local-first productivity app that bundles everything a focused day needs: plan
 ## 🚀 Run locally
 
 ```bash
-git clone https://github.com/prerana16/tempo.git
-cd tempo
+git clone https://github.com/prerana16/lifesync.git
+cd lifesync
 npm install
 npm run dev      # → http://localhost:5173
 ```
 
 ## 💾 Your data
 
-Tempo is **local-first**: everything is stored in your browser's localStorage, so it works offline and nothing is sent anywhere. That also means data is **per browser, per device**. To move or back up your data, use the sidebar buttons:
+LifeSync is **local-first**: everything is stored in your browser's localStorage, so it works offline and nothing is sent anywhere. That also means data is **per browser, per device**. To move or back up your data, use the sidebar buttons:
 
 - **↓ Export data** — downloads a JSON backup
 - **↑ Import data** — restores a backup on any device

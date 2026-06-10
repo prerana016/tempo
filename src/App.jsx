@@ -35,14 +35,14 @@ function exportData() {
   const data = {}
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i)
-    if (k.startsWith('tempo.')) {
+    if (k.startsWith('lifesync.')) {
       try { data[k] = JSON.parse(localStorage.getItem(k)) } catch { data[k] = localStorage.getItem(k) }
     }
   }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `tempo-backup-${new Date().toISOString().slice(0, 10)}.json`
+  a.download = `lifesync-backup-${new Date().toISOString().slice(0, 10)}.json`
   a.click()
   URL.revokeObjectURL(a.href)
 }
@@ -56,16 +56,20 @@ function importData() {
     if (!file) return
     try {
       const data = JSON.parse(await file.text())
-      const keys = Object.keys(data).filter((k) => k.startsWith('tempo.'))
+      // accept current backups and ones from the app's old name (tempo.*)
+      const keys = Object.keys(data).filter((k) => k.startsWith('lifesync.') || k.startsWith('tempo.'))
       if (keys.length === 0) {
-        alert('That doesn’t look like a Tempo backup file.')
+        alert('That doesn’t look like a LifeSync backup file.')
         return
       }
       if (!confirm(`Restore ${keys.length} data sections from this backup? Your current data will be replaced.`)) return
-      keys.forEach((k) => localStorage.setItem(k, JSON.stringify(data[k])))
+      keys.forEach((k) => {
+        const nk = k.startsWith('tempo.') ? 'lifesync.' + k.slice('tempo.'.length) : k
+        localStorage.setItem(nk, JSON.stringify(data[k]))
+      })
       location.reload()
     } catch {
-      alert('Could not read that file — is it a Tempo backup?')
+      alert('Could not read that file — is it a LifeSync backup?')
     }
   }
   input.click()
@@ -83,7 +87,7 @@ export default function App() {
       <aside className="sidebar">
         <div className="logo">
           <div className="logo-mark" />
-          <div className="logo-name">Tempo</div>
+          <div className="logo-name">LifeSync</div>
         </div>
 
         {NAV.map(({ section, items }) => (
