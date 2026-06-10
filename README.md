@@ -1,6 +1,6 @@
 # ⏱ Tempo — personal productivity hub
 
-**Live demo → [prerana016.github.io/tempo](https://prerana016.github.io/tempo/)**
+**Live demo → [prerana16.github.io/tempo](https://prerana16.github.io/tempo/)**
 
 A local-first productivity app that bundles everything a focused day needs: planning, deep work, healthy habits, and proper breaks. Built with React + Vite, zero backend — your data never leaves your browser.
 
@@ -30,7 +30,7 @@ A local-first productivity app that bundles everything a focused day needs: plan
 ## 🚀 Run locally
 
 ```bash
-git clone https://github.com/prerana016/tempo.git
+git clone https://github.com/prerana16/tempo.git
 cd tempo
 npm install
 npm run dev      # → http://localhost:5173
